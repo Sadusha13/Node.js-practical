@@ -1,29 +1,30 @@
+import { addNewContact,
+   getContacts, 
+   getcontactwithID,
+   updateContact,
+   deleteContact} from "../controllers/crmController.js";
+
 const routes = (app) => {
-  app.route('/contact')
-    .get((req, res, next) => {
 
-      //midleware
-      console.log('Request from: ${req.originalUrl}')
-      console.log('Request type: ${req.method}')
-      next();
-    }, (req, res,next) => {
-      res.send('GET request successful!');
-
-    
-      
-    })
-
-    .post((req, res) => {
-      res.send('POST request successful!');
-    })
+    app.route('/contact')
+       // get all contacts
+        .get((req, res, next) => {
+            console.log(`Request from: ${req.originalUrl}`);
+            console.log(`Request type: ${req.method}`);
+            next();
+        }, getContacts)
+      //get a new contact
+        .post(addNewContact);
 
     app.route('/contact/:contactId')
-    .put((req, res) => {
-      res.send('PUT request successful!');
-    })
-    .delete((req, res) => {
-      res.send('DELETE request successful!');
-    })
+      
+      //get specific contact by id
+        .get(getcontactwithID)
+      //update specific contact by id
+        .put(updateContact)
+
+      //delete specific contact by id
+        .delete(deleteContact);
 
 };
 
